@@ -1,0 +1,34 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Environments ---
+.venv/
+venv/
+.env
+
+# --- Tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Project data and outputs ---
+# Raw SEM images are downloaded by scripts/fetch_data.py and never committed.
+data/
+# Scratch outputs from benchmarks and experiments.
+results/
+# Curated README figures live in docs/figures/ and ARE committed.
+
+# --- Personal notes ---
+ROADMAP.md

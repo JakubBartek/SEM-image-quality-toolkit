@@ -1,0 +1,9 @@
+# Normalize line endings in the repo; check out with native endings.
+* text=auto eol=lf
+
+# Images and binary data are never diffed or converted.
+*.png  binary
+*.jpg  binary
+*.tif  binary
+*.tiff binary
+*.npy  binary
