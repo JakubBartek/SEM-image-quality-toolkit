@@ -14,6 +14,7 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
     "opencv-python-headless>=4.9",
+    "scikit-image>=0.22",
 ]
 keywords = ["sem", "electron-microscopy", "image-processing", "opencv", "denoising"]
 classifiers = [
