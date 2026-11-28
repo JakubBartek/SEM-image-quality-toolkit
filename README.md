@@ -28,9 +28,20 @@ semtool --help
 
 ## Data
 
-Experiments use a small subset of the NFFA-Europe SEM dataset (about 22,000 SEM images in
-10 categories). Images are downloaded locally into `data/` and are not committed to this
-repository.
+Experiments use a small sample of the
+[NFFA-EUROPE SEM dataset](https://b2share.eudat.eu/records/qtq9v-ys023) (18,577 SEM images
+in 10 categories, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+```bash
+python -m semtool.fetch_data                    # first 5 images of each category into data/raw/
+python -m semtool.fetch_data --per-category 10 --categories Fibres Tips
+```
+
+The dataset is published as one tar archive per category (12.1 GB in total). The script reads
+each archive as a stream and stops after the requested number of images, so a full sample
+downloads only a few tens of MB. Archive order is fixed, so every run fetches the same images.
+Each run writes a manifest, `data/raw/manifest.csv`, and checks every image against the SHA-256
+hashes in `src/semtool/nffa_sample.sha256`. Images are never committed to this repository.
 
 > R. Aversa, M. H. Modarres, S. Cozzini, R. Ciancio, A. Chiusole. *The first annotated set of
 > scanning electron microscopy images for nanoscience.* Scientific Data 5, 180172 (2018).
