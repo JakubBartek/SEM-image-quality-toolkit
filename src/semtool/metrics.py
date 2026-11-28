@@ -1,4 +1,5 @@
 import numpy as np
+from skimage.metrics import structural_similarity
 
 
 def psnr(clean: np.ndarray, test: np.ndarray) -> float:
@@ -6,3 +7,7 @@ def psnr(clean: np.ndarray, test: np.ndarray) -> float:
     if mse == 0:
         return float("inf")
     return 10 * np.log10((test.max() ** 2) / mse)
+
+
+def ssim(clean: np.ndarray, test: np.ndarray) -> float:
+    return structural_similarity(clean, test, data_range=1.0)
