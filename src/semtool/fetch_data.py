@@ -49,6 +49,9 @@ IMAGE_SUFFIXES = frozenset({".tif", ".tiff", ".jpg", ".jpeg", ".png"})
 # Guard against a malformed or unexpected archive member filling the disk.
 MAX_IMAGE_BYTES = 64 * 2**20
 
+# Rows to be removed
+INFO_BAR_HEIGHT = 178
+
 DEFAULT_OUT = Path("data/raw")
 DEFAULT_EXPECTED = Path(__file__).with_name("nffa_sample.sha256")
 
