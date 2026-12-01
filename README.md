@@ -1,5 +1,7 @@
 # SEM Image-Quality Toolkit
 
+[![CI](https://github.com/JakubBartek/SEM-image-quality-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JakubBartek/SEM-image-quality-toolkit/actions/workflows/ci.yml)
+
 Image-quality tools for scanning electron microscope (SEM) images, built with Python and OpenCV.
 
 Fast SEM scans are noisy, samples drift between frames, focus has to be found automatically,
