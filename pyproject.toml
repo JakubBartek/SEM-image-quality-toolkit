@@ -38,6 +38,8 @@ packages = ["src/semtool"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Lets tests import the scripts in benchmarks/.
+pythonpath = ["."]
 addopts = ["-ra", "--strict-markers"]
 
 [tool.ruff]
@@ -55,3 +57,6 @@ select = [
     "NPY",     # NumPy-specific rules
     "SIM",     # flake8-simplify
 ]
+
+[tool.ruff.lint.isort]
+known-first-party = ["semtool", "benchmarks"]
