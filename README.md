@@ -23,10 +23,21 @@ pip install -e ".[dev]"
 
 ## Usage
 
+Denoise an image with one of four OpenCV filters (`gaussian`, `median`, `bilateral`, `nlm`):
+
 ```bash
-semtool --version
-semtool --help
+semtool denoise scan.tif                          # Gaussian blur -> scan_gaussian.png (16-bit)
+semtool denoise scan.tif -m nlm -o clean.png      # non-local means
+semtool denoise scan.tif -m bilateral -n heavy    # strength tuned for heavy noise
+semtool denoise scan.tif -m nlm -s 25             # explicit strength (h = 25 grey levels)
+semtool denoise scan.jpg --crop-rows 178          # drop the NFFA info bar first
 ```
+
+Without `--strength`, each filter uses the strength tuned for `--noise-level`
+(`light`, `medium` (default) or `heavy`) in the [denoising benchmark](#results-denoising).
+The default filter is the Gaussian blur: in the benchmark it was within 0.1 dB of the best
+PSNR at every noise level and the fastest. Existing output files are only replaced with
+`--force`. Run `semtool denoise --help` for all options.
 
 ## Data
 
