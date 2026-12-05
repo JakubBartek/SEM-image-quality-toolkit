@@ -100,6 +100,18 @@ STRENGTH_PARAMETER: dict[str, str] = {
     "nlm": "h",
 }
 
+# Strengths tuned by benchmarks/denoise_benchmark.py (best median PSNR over the 50-image
+# NFFA sample) for each simulated noise level, named by detected electrons per pixel at
+# full brightness: heavy = 10, medium = 30, light = 100. See "Results: denoising" in the
+# README. Used as the CLI's defaults.
+NOISE_LEVELS: tuple[str, ...] = ("light", "medium", "heavy")
+
+TUNED_STRENGTH: dict[str, dict[str, float]] = {
+    "light": {"gaussian": 1.0, "median": 5, "bilateral": 0.15, "nlm": 20.0},
+    "medium": {"gaussian": 1.5, "median": 5, "bilateral": 0.4, "nlm": 30.0},
+    "heavy": {"gaussian": 2.0, "median": 7, "bilateral": 1.0, "nlm": 45.0},
+}
+
 
 def denoise(img: np.ndarray, method: str, strength: float | None = None) -> np.ndarray:
     """Denoise ``img`` with ``method``; ``strength`` sets that method's main parameter.
