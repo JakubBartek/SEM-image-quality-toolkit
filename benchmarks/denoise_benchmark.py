@@ -13,8 +13,8 @@ and a Markdown results table on stdout.
 
 Usage::
 
-    python benchmarks/denoise_benchmark.py              # full run, about 10 minutes
-    python benchmarks/denoise_benchmark.py --quick      # smoke test, seconds
+    python -m benchmarks.denoise_benchmark            # full run, 10-15 minutes
+    python -m benchmarks.denoise_benchmark --quick    # smoke test, about 1.5 minutes
 
 Caveats worth stating with the results: the parameters are tuned and evaluated on the
 same images (no train/test split), and the "clean" references are JPEGs that carry
@@ -58,7 +58,7 @@ READ_SIGMA = 0.01
 GRIDS: dict[str, tuple[float, ...]] = {
     "gaussian": (0.5, 0.75, 1.0, 1.5, 2.0, 3.0),
     "median": (3, 5, 7, 9),
-    "bilateral": (0.05, 0.1, 0.15, 0.2, 0.3, 0.4),
+    "bilateral": (0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.6, 1.0),
     "nlm": (10.0, 20.0, 30.0, 45.0, 60.0),
 }
 QUICK_GRIDS: dict[str, tuple[float, ...]] = {
